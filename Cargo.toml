@@ -17,7 +17,7 @@ exclude = [
 
 [dependencies]
 clap = { version = "4.6.1", features = ["derive", "cargo"] }
-chrono = { version = "~0.4.44", default-features = false, features = ["std", "serde"]}
+chrono = { version = "~0.4.44", default-features = false, features = ["std", "serde"] }
 config-file = "~0.2.3"
 serde = "~1.0.228"
 diesel = { version = "2.3.9", features = ["sqlite", "r2d2", "chrono"] }
@@ -39,11 +39,13 @@ features = ["json"]
 
 [dev-dependencies]
 mockall = "0.14.0"
+
 [features]
 api=[]
+sqlite = []
 mysql = ["diesel/mysql"]
 postgres = ["diesel/postgres"]
-default = ["api","mysql","postgres"]
+default = ["api", "sqlite", "mysql", "postgres"]
 [profile.release]
 strip = "symbols"
 lto = true
