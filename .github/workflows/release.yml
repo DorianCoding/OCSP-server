@@ -84,7 +84,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - create-draft-release
-      - publish-crates-io
     steps:
       - uses: actions/checkout@v6
       - name: Mark release as published (draft=false)
