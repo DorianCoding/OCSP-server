@@ -1,0 +1,58 @@
+# .github/workflows/version.yml
+# On any branch except master, verify that the version tag does NOT exist yet.
+name: Version test
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - master
+
+env:
+  RUSTFLAGS: "-Dwarnings"
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    outputs:
+      tagcreated: ${{ steps.tag.outputs.tag-created }}
+      tagname: ${{ steps.tag.outputs.tag-name }}
+      tagexists: ${{ steps.tag.outputs.tag-exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check version tag
+        id: tag
+        uses: DorianCoding/cargo-version-tag@main
+        with:
+          cargo-path: "Cargo.toml"
+          tag-prefix: "v"
+          commit-message: "Release {version}"
+          push: false
+          dry-run: true
+
+  check-tag:
+    runs-on: ubuntu-latest
+    needs: tag
+    steps:
+      - name: Check if tag already exists
+        env:
+          TAGCREATED: ${{ needs.tag.outputs.tagcreated }}
+          TAGNAME: ${{ needs.tag.outputs.tagname }}
+          TAGEXISTS: ${{ needs.tag.outputs.tagexists }}
+        run: |
+          echo "Tag: $TAGNAME"
+          echo "Created: $TAGCREATED"
+          echo "Exists: $TAGEXISTS"
+
+          if [[ "$TAGEXISTS" == "true" ]]; then
+            echo "Tag $TAGNAME exists already. Generate a new version."
+            exit 1
+          fi
+
+          echo "Tag does not exist. We can proceed!"
