@@ -298,22 +298,20 @@ async fn answer(
         let nonce = match state.caching {
             true => None,
             false => {
-                let nonce = tbs.clone().map_or_else(
-                    || None,
-                    |f| {
-                        let mut vec: Vec<Vec<u8>> = f
-                            .iter()
-                            .filter_map(|p| {
-                                if let OcspExt::Nonce { nonce: d } = p.ext.clone() {
-                                    Some(d)
-                                } else {
-                                    None
-                                }
-                            })
-                            .collect();
-                        vec.pop()
-                    },
-                );
+                let nonce = tbs.clone().and_then(|f| {
+                    let mut vec: Vec<Vec<u8>> = f
+                        .iter()
+                        .filter_map(|p| {
+                            if let OcspExt::Nonce { nonce: d } = p.ext.clone() {
+                                Some(d)
+                            } else {
+                                None
+                            }
+                        })
+                        .collect();
+                    vec.pop()
+                });
+
                 nonce.map(|d| OcspExtI {
                     id: 0,
                     ext: ocsp::common::ocsp::OcspExt::Nonce { nonce: d.to_vec() },

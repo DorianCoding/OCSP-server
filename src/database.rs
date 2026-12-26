@@ -39,7 +39,7 @@ pub enum DatabaseType {
 impl DatabaseType {
     pub fn from_string(s: &str) -> Self {
         match s.to_lowercase().as_str() {
-            "mysql" | "MySql" => DatabaseType::MySQL,
+            "mysql" => DatabaseType::MySQL,
             "postgres" | "postgresql" => DatabaseType::PostgreSQL,
             _ => DatabaseType::SQLite,
         }
