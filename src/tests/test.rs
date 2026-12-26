@@ -1,3 +1,6 @@
+#![allow(clippy::unwrap_used)]
+#![allow(clippy::expect_used)]
+#![allow(clippy::panic)]
 #[cfg(feature = "mysql")]
 use crate::DEFAULT_MYSQL_TABLE;
 #[cfg(feature = "postgres")]

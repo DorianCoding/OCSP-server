@@ -80,27 +80,6 @@ jobs:
           draft: true
           allow-missing-changelog: true
 
-  publish-crates-io:
-    runs-on: ubuntu-latest
-    needs:
-      - create-draft-release
-      - tag
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: refs/tags/${{ needs.tag.outputs.tagname }}
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Verify package
-        run: cargo package --list
-
-      - name: Publish to crates.io
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        run: cargo publish --token "$CARGO_REGISTRY_TOKEN"
-
   publish-release:
     runs-on: ubuntu-latest
     needs:

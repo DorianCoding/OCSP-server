@@ -176,13 +176,13 @@ fn checkcache(state: &State<Arc<Config>>, certname: &str) -> io::Result<Option<V
                 && d <= datetime.and_utc()
             {
                 let text = fs::read(&path)?;
-                info!("Got {} from cache", &certname);
+                info!("Got {} from cache", certname);
                 return Ok(Some(text));
             } else {
                 match fs::remove_file(&path) {
                     Ok(_) => (),
                     Err(e) => {
-                        warn!("Cannot remove file {} because {}", &filename, e)
+                        warn!("Cannot remove file {} because {}", filename, e)
                     }
                 };
             }
@@ -199,7 +199,7 @@ fn addtocache(
 ) -> io::Result<()> {
     let long = format!(
         "{}/{}{}",
-        &state.cachefolder,
+        state.cachefolder,
         certnum,
         maxdate.format(CACHEFORMAT)
     );
@@ -462,7 +462,7 @@ async fn answer(
                             }
                         }
                     }
-                    info!("Send response for {} to {}", &certnum, address.ip());
+                    info!("Send response for {} to {}", certnum, address.ip());
                     Ok((custom, response))
                 }
             }
