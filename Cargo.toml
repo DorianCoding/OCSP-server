@@ -2,10 +2,10 @@
 name = "ocsp-server"
 authors = ["DorianCoding <108593662+DorianCoding@users.noreply.github.com>"]
 description = "OCSP server, listening for requests to give responses."
-version = "0.7.4"
+version = "0.7.5"
 edition = "2024"
 rust-version = "1.89"
-license = "GPL-3.0-only"
+license = "AGPL-3.0"
 repository = "https://github.com/DorianCoding/OCSP_server"
 keywords = ["ocsp", "server", "ocsp-response"]
 categories = ["caching", "cryptography"]
@@ -16,25 +16,25 @@ exclude = [
 ]
 
 [dependencies]
-clap = { version = "4.6.6", features = ["derive", "cargo"] }
-chrono = { version = "~0.4.45", default-features = false, features = ["std", "serde"] }
+clap = { version = "4.6.10", features = ["derive", "cargo"] }
+chrono = { version = "~0.4.46", default-features = false, features = ["std", "serde"] }
 config-file = "~0.2.3"
-serde = "~1.0.229"
-diesel = { version = "2.3.12", features = ["r2d2", "chrono"] }
+serde = "~1.0.230"
+diesel = { version = "2.4.1", features = ["r2d2", "chrono"] }
 r2d2 = "0.8.10"
 ocsp = {git = "https://github.com/DorianCoding/ocsp-rs.git", tag="1.0.0" }
-pem = "4.0.0"
-openssl = { version = "0.10.81", features = ["vendored"] }
+pem = "4.0.1"
+openssl = { version = "0.10.83", features = ["vendored"] }
 ring = "0.17.14"
 x509-parser = "~0.18.1"
 hex = "~0.4.3"
-zeroize = { version = "~1.9.0", features = ["std", "zeroize_derive"] }
-log = "0.4.33"
+zeroize = { version = "~1.9.2", features = ["std", "zeroize_derive"] }
+log = "0.4.35"
 async-trait = "0.1.92"
-tokio = { version = "1.53.1", features = ["rt-multi-thread", "macros", "fs", "io-util", "time"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "fs", "io-util", "time"] }
 
 [dependencies.rocket]
-version = "0.5.1"
+version = "0.5.4"
 features = ["json"]
 
 [dev-dependencies]

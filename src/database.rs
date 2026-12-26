@@ -39,7 +39,7 @@ pub enum DatabaseType {
 impl DatabaseType {
     pub fn from_string(s: &str) -> Self {
         match s.to_lowercase().as_str() {
-            "mysql" | "MySql" => DatabaseType::MySQL,
+            "mysql" => DatabaseType::MySQL,
             "postgres" | "postgresql" => DatabaseType::PostgreSQL,
             _ => DatabaseType::SQLite,
         }
@@ -184,8 +184,14 @@ impl DieselDatabase {
                     .build(manager)?;
 
                 DatabaseConnection::SQLite(pool)
-            },
-            _ => return Err(Box::new(std::io::Error::new(std::io::ErrorKind::InvalidInput,"Invalid database choice")))
+            }
+            #[allow(unreachable_patterns)]
+            _ => {
+                return Err(Box::new(std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    "Invalid database choice",
+                )));
+            }
         };
 
         Ok(Self {
@@ -1156,7 +1162,7 @@ impl Database for DieselDatabase {
             DatabaseConnection::MySQL(pool) => self.create_tables_if_needed_mysql(pool),
             #[cfg(feature = "postgres")]
             DatabaseConnection::PostgreSQL(pool) => self.create_tables_if_needed_postgres(pool),
-#[cfg(feature = "sqlite")]
+            #[cfg(feature = "sqlite")]
             DatabaseConnection::SQLite(pool) => self.create_tables_if_needed_sqlite(pool),
         }
     }

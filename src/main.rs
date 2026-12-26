@@ -176,13 +176,13 @@ fn checkcache(state: &State<Arc<Config>>, certname: &str) -> io::Result<Option<V
                 && d <= datetime.and_utc()
             {
                 let text = fs::read(&path)?;
-                info!("Got {} from cache", &certname);
+                info!("Got {} from cache", certname);
                 return Ok(Some(text));
             } else {
                 match fs::remove_file(&path) {
                     Ok(_) => (),
                     Err(e) => {
-                        warn!("Cannot remove file {} because {}", &filename, e)
+                        warn!("Cannot remove file {} because {}", filename, e)
                     }
                 };
             }
@@ -199,7 +199,7 @@ fn addtocache(
 ) -> io::Result<()> {
     let long = format!(
         "{}/{}{}",
-        &state.cachefolder,
+        state.cachefolder,
         certnum,
         maxdate.format(CACHEFORMAT)
     );
@@ -298,22 +298,20 @@ async fn answer(
         let nonce = match state.caching {
             true => None,
             false => {
-                let nonce = tbs.clone().map_or_else(
-                    || None,
-                    |f| {
-                        let mut vec: Vec<Vec<u8>> = f
-                            .iter()
-                            .filter_map(|p| {
-                                if let OcspExt::Nonce { nonce: d } = p.ext.clone() {
-                                    Some(d)
-                                } else {
-                                    None
-                                }
-                            })
-                            .collect();
-                        vec.pop()
-                    },
-                );
+                let nonce = tbs.clone().and_then(|f| {
+                    let mut vec: Vec<Vec<u8>> = f
+                        .iter()
+                        .filter_map(|p| {
+                            if let OcspExt::Nonce { nonce: d } = p.ext.clone() {
+                                Some(d)
+                            } else {
+                                None
+                            }
+                        })
+                        .collect();
+                    vec.pop()
+                });
+
                 nonce.map(|d| OcspExtI {
                     id: 0,
                     ext: ocsp::common::ocsp::OcspExt::Nonce { nonce: d.to_vec() },
@@ -462,7 +460,7 @@ async fn answer(
                             }
                         }
                     }
-                    info!("Send response for {} to {}", &certnum, address.ip());
+                    info!("Send response for {} to {}", certnum, address.ip());
                     Ok((custom, response))
                 }
             }
