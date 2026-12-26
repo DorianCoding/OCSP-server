@@ -2,6 +2,7 @@ on:
   push:
     branches:
       - master
+      - main
 name: Version push
 
 # Make sure CI fails on all warnings, including Clippy lints
